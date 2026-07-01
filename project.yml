@@ -1,0 +1,52 @@
+# Backup project definition for XcodeGen (https://github.com/yonaskolb/XcodeGen).
+# Only needed if you ever want to regenerate StreakCalendar.xcodeproj:
+#     brew install xcodegen && xcodegen generate
+# The committed .xcodeproj already works — this is just a safety net.
+
+name: StreakCalendar
+options:
+  bundleIdPrefix: com.pristineforests
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  StreakCalendar:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pristineforests.StreakCalendar
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/StreakCalendar.entitlements
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: StreakWidgetExtension
+        embed: true
+
+  StreakWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pristineforests.StreakCalendar.StreakWidgetExtension
+        INFOPLIST_FILE: Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Widget/StreakWidgetExtension.entitlements
+        ENABLE_PREVIEWS: YES
+        SKIP_INSTALL: YES
